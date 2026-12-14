@@ -32,7 +32,7 @@ void main() {
     var content = gradleFile.readAsStringSync();
     if (!content.contains('arm64-v8a')) {
       content = content.replaceFirstMapped(
-        RegExp(r'''versionName\s+["'][^"']*["']'''),
+        RegExp(r'versionName\s+["\x27][^"\x27]*["\x27]'),
         (m) => '${m.group(0)}\n        ndk { abiFilters "arm64-v8a" }',
       );
       gradleFile.writeAsStringSync(content);
