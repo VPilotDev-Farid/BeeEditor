@@ -1,0 +1,36 @@
+name: beeeditor
+description: BeeEditor - editor lagu bergaya desktop untuk Android arm64 (Dart + JS).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.10.0
+  webview_flutter_android: ^4.3.1
+  file_picker: ^8.1.7
+  permission_handler: ^11.3.1
+  path_provider: ^2.1.5
+  share_plus: ^10.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.2
+
+flutter:
+  uses-material-design: true
+  assets:
+    - web/index.html
+    - web/lame.min.js
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icons/icon-only.png"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/icons/icon-foreground.png"

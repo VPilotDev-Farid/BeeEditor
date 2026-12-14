@@ -1,0 +1,7 @@
+.dart_tool/
+.packages
+build/
+android/
+node_modules/
+web/lame.min.js
+*.apk
