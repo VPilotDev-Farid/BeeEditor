@@ -102,30 +102,33 @@ input,select{background:#14171a;color:var(--tx);border:1px solid #000;border-rad
 #status{height:20px;flex:none;background:#0d0f11;color:var(--dm);padding:3px 10px;border-top:1px solid #000;overflow:hidden;white-space:nowrap}
 
 /* === ROOMY DESKTOP + TOUCH-FRIENDLY OVERRIDES === */
-.btn{padding:5px 10px;font-size:12px;border-radius:4px;min-height:28px;display:inline-flex;align-items:center;gap:4px}
-.btn-plus{width:28px;height:28px;padding:0;justify-content:center;font-weight:700;background:var(--ac);color:#000;border-radius:5px;flex:none}
+.btn{padding:6px 12px;font-size:13px;border-radius:5px;min-height:32px;display:inline-flex;align-items:center;gap:5px;font-weight:500}
+.btn-plus{padding:5px 11px;min-height:30px;justify-content:center;font-weight:700;background:var(--ac);color:#000;border-radius:5px;flex:none;border-color:#000}
 .btn-plus:hover{background:#ffbe33}
-.wh{height:30px;padding:0 8px;gap:8px;font-size:12px}
-.wh .btn{padding:3px 9px;min-height:24px}
-.wh select{padding:2px 5px;font-size:12px;height:24px}
-#menubar{height:30px;font-size:12px}
-#toolbar{height:64px}
-.tb{width:38px;height:32px;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
-#browser{width:205px}
-#top{height:50%}
-#rack{width:50%}
-.rrow{height:34px;gap:6px;padding:0 6px}
-.rname{width:88px;padding:6px 7px;font-size:12px}
-.steps{gap:3px;margin-left:4px}
-.st{width:22px;height:25px;border-radius:3px}
-.bar{padding:5px 8px;gap:8px;min-height:36px}
+.btn-plus-corner{margin-left:auto;background:var(--ac);color:#000;font-weight:700;border-radius:5px;padding:4px 10px;min-height:28px}
+.btn-plus-corner:hover{background:#ffbe33}
+.wh{height:34px;padding:0 10px;gap:8px;font-size:13px;background:linear-gradient(#424952,#31363d)}
+.wh .btn{padding:4px 10px;min-height:26px;font-size:12px}
+.wh select{padding:3px 7px;font-size:12px;height:26px;border-radius:4px}
+#menubar{height:32px;font-size:13px;padding:0 10px}
+#toolbar{height:68px}
+.tb{width:42px;height:36px;font-size:16px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px}
+#browser{width:190px}
+.bh{padding:7px 10px;font-size:13px}
+.bi{padding:7px 10px;font-size:12px}
+#top{height:53%}
+#rack{width:49%}
+.rrow{height:40px;gap:8px;padding:0 8px}
+.rname{width:96px;padding:7px 8px;font-size:13px;font-weight:600}
+.steps{gap:4px;margin-left:6px}
+.st{width:26px;height:28px;border-radius:4px}
+.bar{padding:6px 10px;gap:8px;min-height:40px}
 .bar label{font-size:12px}
-.tab{padding:5px 14px;font-size:12px}
-.svg-ico{width:14px;height:14px;display:inline-block;vertical-align:middle;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab{padding:7px 16px;font-size:13px;font-weight:600}
+.svg-ico{width:15px;height:15px;display:inline-block;vertical-align:middle;flex:none;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .svg-ico-fill{fill:currentColor;stroke:none}
-.tb .svg-ico{width:16px;height:16px}
-#status{height:24px;font-size:12px;padding:4px 12px}
-
+.tb .svg-ico{width:17px;height:17px}
+#status{height:26px;font-size:12px;padding:5px 12px}
 </style></head>
 <body>
 <div id="app">
@@ -146,9 +149,9 @@ input,select{background:#14171a;color:var(--tx);border:1px solid #000;border-rad
   <div id="browser" class="win"><div class="wh">Browser</div><div id="bbody" class="scroll" style="flex:1"></div></div>
   <div id="center">
    <div id="top">
-    <div id="rack" class="win"><div class="wh"><span>Channel Rack</span><select id="rkPat" style="width:92px"></select><select id="rkBars" title="Panjang pattern"><option value="1">1 bar</option><option value="2">2 bar</option><option value="4">4 bar</option><option value="8">8 bar</option></select><button class="btn" id="bRand" title="Acak beat"></button><button class="btn btn-plus" id="bAddCh" title="Tambah Channel"></button></div><div id="rackBody" class="scroll"></div></div>
-    <div id="playlist" class="win"><div class="wh"><span>Playlist</span><button class="btn on" id="plDraw" title="Gambar klip"></button><button class="btn" id="plErase" title="Hapus klip"></button><select id="plBrush" style="max-width:110px"></select><select id="plZoom" title="Panjang Track / Bar"><option value="16">16 bar</option><option value="32" selected>32 bar</option><option value="64">64 bar</option><option value="128">128 bar</option></select><button class="btn" id="plAddTrack" title="Tambah Track"></button><button class="btn" id="plDelTrack" title="Kurangi Track"></button><span id="plKn" style="display:flex;gap:6px;align-items:center"></span><button class="btn" id="plSync" title="Sinkron BPM klip audio">Sync</button><button class="btn" id="plClear">Kosongkan</button><button class="btn btn-plus" id="plQuickAdd" title="Tambah Pattern Baru ke Playlist"></button></div>
-     <div class="cwrap"><canvas id="plc"></canvas><div class="ph" id="plph"></div></div></div>
+    <div id="rack" class="win"><div class="wh"><span>Channel Rack</span><select id="rkPat" style="width:92px"></select><select id="rkBars" title="Panjang pattern"><option value="1">1 bar</option><option value="2">2 bar</option><option value="4">4 bar</option><option value="8">8 bar</option></select><button class="btn" id="bRand" title="Acak beat"></button><button class="btn btn-plus btn-plus-corner" id="bAddCh" title="Tambah Channel terpisah"></button></div><div id="rackBody" class="scroll"></div></div>
+    <div id="playlist" class="win"><div class="wh"><span>Playlist</span><button class="btn on" id="plDraw" title="Gambar klip"></button><button class="btn" id="plErase" title="Hapus klip"></button><select id="plBrush" style="max-width:110px"></select><select id="plZoom" title="Panjang Track / Bar"><option value="16">16 bar</option><option value="32" selected>32 bar</option><option value="64">64 bar</option><option value="128">128 bar</option></select><button class="btn" id="plAddTrack" title="Tambah Track"></button><button class="btn" id="plDelTrack" title="Kurangi Track"></button><span id="plKn" style="display:flex;gap:6px;align-items:center"></span><button class="btn" id="plSync" title="Sinkron BPM klip audio">Sync</button><button class="btn" id="plClear">Kosongkan</button><button class="btn btn-plus btn-plus-corner" id="plQuickAdd" title="Tambah Pattern Baru ke Track"></button></div>
+     <div class="cwrap scroll"><canvas id="plc"></canvas><div class="ph" id="plph"></div></div></div>
    </div>
    <div id="bottom" class="win">
     <div class="wh"><span id="tabs"></span></div>
@@ -433,7 +436,7 @@ async function videoToAudio(file){try{return await ac().decodeAudioData(await fi
 
 /* ================= UI HELPERS ================= */
 function fit(){
- const w=innerWidth,h=innerHeight;SC=Math.min(w/1180,h/660,1.5);const a=$('#app');a.style.width=(w/SC)+'px';a.style.height=(h/SC)+'px';a.style.transform='scale('+SC+')';
+ const w=innerWidth,h=innerHeight;SC=Math.min(w/920,h/540,1.65);const a=$('#app');a.style.width=(w/SC)+'px';a.style.height=(h/SC)+'px';a.style.transform='scale('+SC+')';
  if(P)redrawAll();
 }
 function cv(c){const S=Math.min(2.5,(devicePixelRatio||1)*SC),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*S)||c.height!==Math.round(h*S)){c.width=Math.round(w*S);c.height=Math.round(h*S)}const g=c.getContext('2d');g.setTransform(S,0,0,S,0,0);return[g,w,h]}
@@ -470,7 +473,7 @@ function renderBrowser(){
  const b=$('#bbody');b.innerHTML='';
  const sec=(t,open)=>{const h=el('div','bh',(open===false?'▸ ':'▾ ')+t),l=el('div','bl');if(open===false)l.style.display='none';h.onclick=()=>{const o=l.style.display==='none';l.style.display=o?'':'none';h.textContent=(o?'▾ ':'▸ ')+t};b.append(h,l);return l};
  let l=sec('Impor');
- [[ico('plus','Audio (MP3 / WAV)'),importDlg],[ico('video','Video → Audio'),convertDlg],[ico('mic','Rekam mikrofon'),recMic]].forEach(([t,f])=>{const i=el('div','bi',t);i.onclick=f;l.append(i)});
+ [[ico('plus','Impor Audio'),importDlg],[ico('video','Video → Audio'),convertDlg],[ico('mic','Rekam mikrofon'),recMic]].forEach(([t,f])=>{const i=el('div','bi',t);i.onclick=f;l.append(i)});
  l=sec('Sampel ('+LIB.size+')');
  if(!LIB.size)l.append(el('div','bi dim','Belum ada. Impor audio dulu.'));
  LIB.forEach(s=>{const i=el('div','bi'+(UI.smp.id===s.id?' sel':''),ico('audio',s.name)+'<small>'+s.buf.duration.toFixed(1)+'s</small>');
@@ -636,7 +639,7 @@ function fillBrush(){
  if(!a.some(x=>x[0]===UI.pl.brush))UI.pl.brush=a[0][0];opts(s,a,UI.pl.brush);
 }
 function drawPL(){
- const c=$('#plc');if(!c)return;const[g,w,h]=cv(c);if(!w)return;const bars=P.plBars,pw=(w-PL.hx)/bars,rh=(h-PL.ruler)/P.tracks;PL.pw=pw;PL.rh=rh;
+ const c=$('#plc');if(!c)return;const[g,w,h]=cv(c);if(!w)return;const bars=P.plBars,pw=(w-PL.hx)/bars,rh=Math.max(30,(h-PL.ruler)/Math.max(1,P.tracks));PL.pw=pw;PL.rh=rh;
  g.fillStyle='#1b1e22';g.fillRect(0,0,w,h);g.font='11px sans-serif';
  for(let t=0;t<P.tracks;t++){const y=PL.ruler+t*rh;g.fillStyle=t%2?'#21252a':'#252a2f';g.fillRect(PL.hx,y,w-PL.hx,rh);g.fillStyle='#2f343b';g.fillRect(0,y,PL.hx-1,rh-1);g.fillStyle='#aab4bf';g.fillText('Track '+(t+1),8,y+rh/2+4)}
  g.fillStyle='#101215';g.fillRect(0,0,w,PL.ruler);
@@ -876,10 +879,10 @@ function renderAll(){
 const KEYMAP={a:0,w:1,s:2,e:3,d:4,f:5,t:6,g:7,y:8,h:9,u:10,j:11,k:12,o:13,l:14,p:15};
 function wire(){
  $('#bPlay').innerHTML=SVG.play;$('#bStop').innerHTML=SVG.stop;$('#bRec').innerHTML=SVG.rec;
- $('#bExport').innerHTML=ico('dl','MP3/WAV');$('#bRand').innerHTML=SVG.rand;$('#bAddCh').innerHTML=SVG.plus;
+ $('#bExport').innerHTML=ico('dl','MP3/WAV');$('#bRand').innerHTML=SVG.rand;$('#bAddCh').innerHTML=ico('plus','Channel');
  $('#plDraw').innerHTML=SVG.draw;$('#plErase').innerHTML=SVG.trash;
  $('#plAddTrack').innerHTML=ico('plus','Track');$('#plDelTrack').innerHTML=ico('trash','Track');
- $('#plQuickAdd').innerHTML=SVG.plus;
+ $('#plQuickAdd').innerHTML=ico('plus','Pattern');
  $('#plAddTrack').onclick=()=>{snap();P.tracks=Math.min(24,P.tracks+1);drawPL();toast('Jumlah track: '+P.tracks)};
  $('#plDelTrack').onclick=()=>{snap();P.tracks=Math.max(2,P.tracks-1);P.pl=P.pl.filter(c=>c.t<P.tracks);drawPL();toast('Jumlah track: '+P.tracks)};
  $('#plQuickAdd').onclick=()=>{newPat();const p=curPat();const t=Math.min(P.tracks-1,P.pl.length%P.tracks);P.pl.push({id:uid(),k:'p',pid:p.id,t,b:0,rate:1,semi:0,sync:0});UI.pl.brush='p:'+p.id;fillBrush();drawPL();toast('Pattern baru ditambahkan ke Track '+(t+1))};
