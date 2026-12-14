@@ -1,6 +1,30 @@
 import 'dart:io';
 
 void main() {
+  for (final p in [
+    'android/settings.gradle',
+    'android/settings.gradle.kts',
+    'android/build.gradle',
+  ]) {
+    final f = File(p);
+    if (f.existsSync()) {
+      var s = f.readAsStringSync();
+      s = s.replaceAll(
+        'com.android.application" version "8.1.0"',
+        'com.android.application" version "8.2.1"',
+      );
+      s = s.replaceAll(
+        "com.android.application' version '8.1.0'",
+        "com.android.application' version '8.2.1'",
+      );
+      s = s.replaceAll(
+        'com.android.tools.build:gradle:8.1.0',
+        'com.android.tools.build:gradle:8.2.1',
+      );
+      f.writeAsStringSync(s);
+    }
+  }
+
   final gradleFile = File('android/app/build.gradle');
   final gradleKtsFile = File('android/app/build.gradle.kts');
 
@@ -44,5 +68,5 @@ void main() {
     manifestFile.writeAsStringSync(xml);
   }
 
-  stdout.writeln('Android berhasil di-patch via Dart: arm64-v8a + landscape + mikrofon');
+  stdout.writeln('Android berhasil di-patch via Dart: AGP 8.2.1 + arm64-v8a + landscape + mikrofon');
 }
