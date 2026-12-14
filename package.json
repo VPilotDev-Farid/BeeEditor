@@ -1,0 +1,9 @@
+{
+  "name": "beeeditor-web-deps",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependensi JS encoder MP3 (lamejs) untuk BeeEditor",
+  "dependencies": {
+    "lamejs": "^1.2.1"
+  }
+}
